@@ -32,6 +32,8 @@ jobs:
           cat site-data/theme.css >> public/styles.css
           cat site-data/greendock-*.txt | base64 --decode > /tmp/greendock-overlay.tar.gz
           tar -xzf /tmp/greendock-overlay.tar.gz -C public
+          base64 --decode site-data/catalog-layout-update.txt > /tmp/catalog-layout-update.tar.gz
+          tar -xzf /tmp/catalog-layout-update.tar.gz -C public
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
