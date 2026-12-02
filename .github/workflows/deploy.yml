@@ -29,6 +29,7 @@ jobs:
           mkdir -p public
           cat site-data/part-*.txt | base64 --decode > /tmp/atlas-site.tar.gz
           tar -xzf /tmp/atlas-site.tar.gz -C public
+          cat site-data/theme.css >> public/styles.css
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
