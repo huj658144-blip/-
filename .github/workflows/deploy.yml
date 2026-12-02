@@ -1,4 +1,4 @@
-name: Deploy ATLAS Smart Retail
+name: Deploy GreenDock
 
 on:
   push:
@@ -30,6 +30,8 @@ jobs:
           cat site-data/part-*.txt | base64 --decode > /tmp/atlas-site.tar.gz
           tar -xzf /tmp/atlas-site.tar.gz -C public
           cat site-data/theme.css >> public/styles.css
+          cat site-data/greendock-*.txt | base64 --decode > /tmp/greendock-overlay.tar.gz
+          tar -xzf /tmp/greendock-overlay.tar.gz -C public
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
