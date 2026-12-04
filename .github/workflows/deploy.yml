@@ -38,6 +38,8 @@ jobs:
           tar -xzf /tmp/visual-update.tar.gz -C public
           cat site-data/easehub-release-*.txt | base64 --decode > /tmp/easehub-release.tar.gz
           tar -xzf /tmp/easehub-release.tar.gz -C public
+          cat site-data/usage-scene-release-*.txt | base64 --decode > /tmp/usage-scene-release.tar.gz
+          tar -xzf /tmp/usage-scene-release.tar.gz -C public
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
